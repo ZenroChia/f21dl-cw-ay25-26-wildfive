@@ -71,14 +71,13 @@
 > [!IMPORTANT]
 > Include a short description (100 words max.) of each Coursework Requirement (R2-R5) and their location within your repository.
 
+### R1. Project Topic, and Direction
+
 ### R2. Data Analysis and Exploration
 
-### R3. Clustering
+### R3.	Baseline Training and Evaluation Experiments
 
-### R4.	Baseline Training and Evaluation Experiments
-
-### R5. Neural Networks
-
+### R4. Neural Networks
 
 ## Documentation
 
