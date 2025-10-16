@@ -23,7 +23,7 @@ def main():
     for split in ["train", "valid", "test"]:
         split_path = os.path.join(DATASET_DIR, split)
         if not os.path.exists(split_path):
-            print(f"⚠️  Split folder missing: {split_path}")
+            print(f"Split folder missing: {split_path}")
             continue
 
         print(f"=== {split.upper()} SPLIT ===")
@@ -40,7 +40,7 @@ def main():
 
         print(f"Total in {split}: {split_total}\n")
 
-    print(f"📊 Grand Total (all splits): {total}")
+    print(f"Grand Total (all splits): {total}")
 
 if __name__ == "__main__":
     main()
