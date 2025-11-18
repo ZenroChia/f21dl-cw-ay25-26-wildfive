@@ -10,11 +10,11 @@ print("WILDFIRE DATASET PREPROCESSING PIPELINE")
 print("="*80)
 
 # Configuration
-INPUT_PATH = r"d:\Downloads\wildfireDB\wildfireDB\features_array.csv"
+INPUT_PATH = r"d:\Downloads\wildfireDB\features_array.csv"
 OUTPUT_DIR = r"d:\Downloads\wildfireDB"
 TRAINING_OUTPUT = os.path.join(OUTPUT_DIR, "features_array_2016-2017_training.csv")
 VALIDATION_OUTPUT = os.path.join(OUTPUT_DIR, "features_array_2016-2017_validation.csv")
-TEST_OUTPUT = os.path.join(OUTPUT_DIR, "features_array_2016-2017_test.csv")
+TEST_OUTPUT = os.path.join(OUTPUT_DIR, "features_array_2016-2017_testing.csv")
 
 RANDOM_SEED = 42
 TRAINING_SPREAD = 40000
