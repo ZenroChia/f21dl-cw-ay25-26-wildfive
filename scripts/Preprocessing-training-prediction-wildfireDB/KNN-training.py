@@ -14,8 +14,8 @@ from sklearn.metrics import (
 from imblearn.over_sampling import SMOTE
 
 # Input paths
-TRAINING_PATH = r"d:\Downloads\wildfireDB\features_array_2016-2017_training.csv"
-VALIDATION_PATH = r"d:\Downloads\wildfireDB\features_array_2016-2017_validation.csv"
+TRAINING_PATH = r"d:\Downloads\wildfireDB\features_array_training_set_new.csv"
+VALIDATION_PATH = r"d:\Downloads\wildfireDB\features_array_validation_set_new.csv"
 
 # Output paths
 OUTPUT_DIR = r"d:\Downloads\WildfireDB\KNN"

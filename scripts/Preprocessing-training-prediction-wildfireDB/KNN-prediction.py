@@ -10,7 +10,7 @@ from sklearn.metrics import (
 )
 
 # Input paths
-TESTING_PATH = r"d:\Downloads\wildfireDB\features_array_2016-2017_testing.csv"
+TESTING_PATH = r"d:\Downloads\wildfireDB\features_array_testing_set_new.csv"
 MODEL_PATH = r"d:\Downloads\WildfireDB\KNN\knn_fire_model.joblib"
 SCALER_PATH = r"d:\Downloads\WildfireDB\KNN\knn_fire_scaler.joblib"
 
