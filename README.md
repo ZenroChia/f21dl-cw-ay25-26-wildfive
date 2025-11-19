@@ -43,13 +43,11 @@ The primary objective is to conduct a comparative analysis of two distinct machi
 
 - Example 2: Images are categorized into two classes: 'Wildfire' (53%) and 'No Wildfire' (47%), providing a balanced foundation for deep learning.
 
-![Satellite Dataset Example](cam_visualizations/satellite%20dataset%20example.png)
-
 ### Milestones
 
 1. Week 4 (D1): Project Pitch Completion: Finalize datasets, confirm project objectives, and present the initial proposal.
 
-2. Week 6: Data Preprocessing and EDA Complete: Finalize cleaning pipeline, feature engineering for WildfireDB, and image standardization for the Canadian Wildfire Dataset. Clustering implemented.
+2. Week 6: Data Preprocessing and EDA Complete: Finalize cleaning pipeline, feature engineering for WildfireDB, and image standardization for the Canadian Wildfire Dataset.
 
 3. Week 8: Baseline Models (R3) Training and Evaluation Complete: Implement, train, and benchmark Logistic Regression, Random Forest, and K-NN on the WildfireDB dataset.
 
@@ -190,8 +188,7 @@ The goal is to determine which approach yields superior predictive performance.
 
 ### R2. Data Analysis and Exploration
 
-This includes cleaning the WildfireDB dataset, addressing severe imbalance via strategic sampling and SMOTE, and performing EDA to identify issues such as 100% missingness in certain columns.  
-Clustering was also applied to reveal meaningful structure in the dataset.
+This includes cleaning the WildfireDB dataset, addressing severe imbalance via strategic sampling and SMOTE, and performing EDA to identify issues such as 100% missingness in certain columns.
 
 **Location:**
 
