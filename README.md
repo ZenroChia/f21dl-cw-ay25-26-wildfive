@@ -1,4 +1,3 @@
-
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/qh9RCm-3)
 [![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=20628896&assignment_repo_type=AssignmentRepo)
 
@@ -9,8 +8,8 @@
 1. Ahmed Al-Ansi - @Nashawiyat - H00418777
 2. Amir Hafiy - @Amirhafiy27 - H00391253
 3. Chong Shing Boa - @hohoho123 - H00456192
-4. Zhen Hao - @zhenhao23 - H00410783
-5. Zheng Rong - @Zen - H00452635
+4. Wee Zhen Hao - @zhenhao23 - H00410783
+5. Chia Zheng Rong - @Zen - H00452635
 
 ## Initial Project Proposal
 
@@ -93,8 +92,14 @@ pip install pandas numpy scikit-learn imbalanced-learn joblib shapely tensorflow
 
 3. **Download the datasets:**
 
-- **WildfireDB**: Download from [Zenodo](https://zenodo.org/records/5636429) and place in `data/wildfireDB/`
-- **Canadian Wildfire Satellite Images**: Download from [Kaggle](https://www.kaggle.com/datasets/abdelghaniaaba/wildfire-prediction-dataset) and place in `data/satellite_images/`
+- **WildfireDB**:
+  - Original: Download from [Zenodo](https://zenodo.org/records/5636429)
+  - Preprocessed: Available at [Google Drive](https://drive.google.com/drive/folders/1wy6I4qloUrqopCg0VH32wN4mHT4YcbmG?usp=sharing)
+- **Canadian Wildfire Satellite Images**:
+  - Original: Download from [Kaggle](https://www.kaggle.com/datasets/abdelghaniaaba/wildfire-prediction-dataset)
+  - Preprocessed: Available at [Google Drive](https://drive.google.com/drive/folders/1dsZxYmbPmw_JADopyeBrkwBhN1gJPkIU?usp=sharing)
+
+**Note:** Sample data for testing is provided in `data/sample_data/` directory for quick experimentation without downloading the full datasets.
 
 ## Data Preparation Pipeline
 
@@ -173,6 +178,64 @@ jupyter notebook notebooks/EDA_preprocessing_and_logistic_regression.ipynb
 
 ---
 
+## Project Structure
+
+```
+f20dl-cw-ay25-26-wildfive/
+│
+├── README.md                          # Project documentation
+├── .gitignore
+├── .editorconfig
+│
+├── data/                              # Data directory
+│   ├── datasets.md                    # Dataset links and information
+│   └── sample_data/                   # Sample data for testing
+│       ├── CNN/                       # CNN sample images
+│       │   ├── wildfire/              # Sample wildfire images
+│       │   └── no_wildfire/           # Sample non-wildfire images
+│       ├── KNN/                       # KNN sample data
+│       │   └── features_array_testing_set_new_sample.csv
+│       └── Random Forest + Logistic Regression/
+│           └── features_array_2016-2017_testing_sample.csv
+│
+├── notebooks/                         # Jupyter notebooks for analysis
+│   ├── Baseline models (wildfireDB)/ # Classical ML models
+│   │   ├── EDA_preprocessing_and_logistic_regression.ipynb
+│   │   ├── KNN.ipynb
+│   │   ├── Random Forest Testing.ipynb
+│   │   └── Training RF Model.ipynb
+│   └── CNN/                           # Deep learning models
+│       ├── 01_load_and_display_data.ipynb
+│       ├── 02_pretrained_models_resnet50_12k.ipynb
+│       ├── 03_pretrained_models_EfficientNetB3_12k.ipynb
+│       ├── 04_model_with_cam_resnet50_12k.ipynb
+│       ├── 05_pretrained_models_vgg16_12k.ipynb
+│       └── 06_cnn_saved_models_inference.ipynb
+│
+├── scripts/                           # Python scripts
+│   ├── preprocessing/
+│   │   └── satellite images/          # Image preprocessing
+│   │       ├── count_validation.py    # Validate image counts
+│   │       ├── load_dataset_example.py # Dataset loading example
+│   │       ├── README.txt             # Preprocessing instructions
+│   │       └── resize.py              # Image resizing script
+│   └── Preprocessing-training-prediction-wildfireDB/
+│       ├── preprocess.py              # Main preprocessing
+│       ├── LR-training.py             # Logistic Regression training
+│       ├── LR-prediction.py           # Logistic Regression prediction
+│       ├── RF-training.py             # Random Forest training
+│       ├── RF-prediction.py           # Random Forest prediction
+│       ├── KNN-training.py            # K-NN training
+│       └── KNN-prediction.py          # K-NN prediction
+│
+├── trained models/                    # Trained model storage
+│   └── trained_models.md              # Google Drive links to all trained models
+│
+└── documentation/                     # Project documentation and updates
+```
+
+---
+
 ## Coursework Requirements
 
 ### R1. Project Topic, and Direction
@@ -212,13 +275,18 @@ Random Forest performed best, achieving an **ROC-AUC of 0.899**.
 
 **Location:**
 
-- `notebooks/EDA_preprocessing_and_logistic_regression.ipynb` (Logistic Regression - includes training and evaluation)
-- `scripts/Preprocessing-training-prediction-wildfireDB/LR_training.py` (Logistic Regression training script)
-- `scripts/Preprocessing-training-prediction-wildfireDB/LR_prediction.py` (Logistic Regression prediction script)
-- `notebooks/Random Forest Algorithm/Training RF Model.ipynb` (Random Forest training)
-- `notebooks/Random Forest Algorithm/Random Forest Testing.ipynb` (Random Forest testing)
-- `notebooks/KNN.ipynb` (K-NN)
-- `models\baseline` (Saved baseline models after training and evaluation)
+- `notebooks/Baseline models (wildfireDB)/EDA_preprocessing_and_logistic_regression.ipynb` (Logistic Regression - includes training and evaluation)
+- `scripts/Preprocessing-training-prediction-wildfireDB/LR-training.py` (Logistic Regression training script)
+- `scripts/Preprocessing-training-prediction-wildfireDB/LR-prediction.py` (Logistic Regression prediction script)
+- `notebooks/Baseline models (wildfireDB)/Training RF Model.ipynb` (Random Forest training)
+- `notebooks/Baseline models (wildfireDB)/Random Forest Testing.ipynb` (Random Forest testing)
+- `scripts/Preprocessing-training-prediction-wildfireDB/RF-training.py` (Random Forest training script)
+- `scripts/Preprocessing-training-prediction-wildfireDB/RF-prediction.py` (Random Forest prediction script)
+- `notebooks/Baseline models (wildfireDB)/KNN.ipynb` (K-NN notebook)
+- `scripts/Preprocessing-training-prediction-wildfireDB/KNN-training.py` (K-NN training script)
+- `scripts/Preprocessing-training-prediction-wildfireDB/KNN-prediction.py` (K-NN prediction script)
+
+**Trained Models:** All trained baseline models are available at [Google Drive](https://drive.google.com/drive/folders/1RpPJDaLobMRKTntBId-9wsnhaDgGkP6t?usp=sharing) (see `trained models/trained_models.md`)
 
 ---
 
@@ -236,12 +304,14 @@ Model interpretability was ensured using **Grad-CAM** visualizations to confirm 
 **Location:**
 
 - `notebooks/CNN/01_load_and_display_data.ipynb` (Initial data loading and visualization)
-- `notebooks/CNN/02_pretrained_models_resnet50_12k.ipynb` (ResNet-50)
-- `notebooks/CNN/03_pretrained_models_EfficientNetB3_12k.ipynb` (EfficientNet-B3)
-- `notebooks/CNN/05_pretrained_models_vgg16_12k.ipynb` (VGG16)
-- `notebooks/CNN/04_model_with_cam_resnet50_12k.ipynb` (Grad-CAM visualization)
-- `notebooks/CNN/06_cnn_saved_models_inference.ipynb` (Prediction inference using the saved CNN models)
-- `models\CNN` (Saved CNN models after training and evaluation)
+- `notebooks/CNN/02_pretrained_models_resnet50_12k.ipynb` (ResNet-50 training and evaluation)
+- `notebooks/CNN/03_pretrained_models_EfficientNetB3_12k.ipynb` (EfficientNet-B3 training and evaluation)
+- `notebooks/CNN/05_pretrained_models_vgg16_12k.ipynb` (VGG16 training and evaluation)
+- `notebooks/CNN/04_model_with_cam_resnet50_12k.ipynb` (Grad-CAM visualization for model interpretability)
+- `notebooks/CNN/06_cnn_saved_models_inference.ipynb` (Inference using trained CNN models)
+
+**Trained Models:** All trained CNN models are available at [Google Drive](https://drive.google.com/drive/folders/1RpPJDaLobMRKTntBId-9wsnhaDgGkP6t?usp=sharing) (see `trained models/trained_models.md`)
+
 ---
 
 ## Documentation
