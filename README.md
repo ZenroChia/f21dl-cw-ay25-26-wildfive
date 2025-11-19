@@ -37,11 +37,13 @@ The primary objective is to conduct a comparative analysis of two distinct machi
 
 - Link: https://www.kaggle.com/datasets/abdelghaniaaba/wildfire-prediction-dataset
 
-- Licence: didnt specify
+- Licence: Creative Commons Attribution (CC-BY) 4.0
 
 - Example 1: Contains 42,850 labeled RGB satellite images (originally 350x350 pixels).
 
 - Example 2: Images are categorized into two classes: 'Wildfire' (53%) and 'No Wildfire' (47%), providing a balanced foundation for deep learning.
+
+![Satellite Dataset Example](cam_visualizations/satellite%20dataset%20example.png)
 
 ### Milestones
 
@@ -62,7 +64,7 @@ The primary objective is to conduct a comparative analysis of two distinct machi
 ### Prerequisites
 
 - Python 3.8 or higher
-- pip (Python package installer)
+- pip
 - Git
 
 ### Installation Steps
@@ -74,19 +76,7 @@ git clone https://github.com/F20DL-2025-26/f20dl-cw-ay25-26-wildfive.git
 cd f20dl-cw-ay25-26-wildfive
 ```
 
-2. **Create a virtual environment (recommended):**
-
-```bash
-python -m venv venv
-
-# On Windows:
-venv\Scripts\activate
-
-# On macOS/Linux:
-source venv/bin/activate
-```
-
-3. **Install required dependencies:**
+2. **Install required dependencies:**
 
 ```bash
 # Core dependencies for tabular data models
@@ -102,7 +92,7 @@ pip install tensorflow keras pillow matplotlib seaborn tqdm
 pip install pandas numpy scikit-learn imbalanced-learn joblib shapely tensorflow keras pillow matplotlib seaborn tqdm
 ```
 
-4. **Download the datasets:**
+3. **Download the datasets:**
 
 - **WildfireDB**: Download from [Zenodo](https://zenodo.org/records/5636429) and place in `data/wildfireDB/`
 - **Canadian Wildfire Satellite Images**: Download from [Kaggle](https://www.kaggle.com/datasets/abdelghaniaaba/wildfire-prediction-dataset) and place in `data/satellite_images/`
@@ -132,7 +122,7 @@ python scripts/preprocessing/satellite\ images/resize.py
 Open and run the preprocessing notebook:
 
 ```bash
-jupyter notebook notebooks/01_data_analysis_and_preprocessing.ipynb
+jupyter notebook notebooks/EDA_preprocessing_and_logistic_regression.ipynb
 ```
 
 ### **Tabular Data Pipeline (WildfireDB)**
@@ -205,9 +195,9 @@ Clustering was also applied to reveal meaningful structure in the dataset.
 
 **Location:**
 
-- `notebooks/01_data_analysis_and_preprocessing.ipynb`
-- `scripts/Preprocessing-training-prediction-wildfireDB/preprocess.py`
-- `scripts/preprocessing/satellite images/resize.py`
+- `notebooks/EDA_preprocessing_and_logistic_regression.ipynb` (Exploratory Data Analysis, Preprocessing, and Logistic Regression baseline)
+- `scripts/Preprocessing-training-prediction-wildfireDB/preprocess.py` (Tabular data preprocessing)
+- `scripts/preprocessing/satellite images/resize.py` (Image resizing)
 
 ---
 
@@ -224,11 +214,12 @@ Random Forest performed best, achieving an **ROC-AUC of 0.899**.
 
 **Location:**
 
-- `scripts/Preprocessing-training-prediction-wildfireDB/LR_training.py` (Logistic Regression)
-- `scripts/Preprocessing-training-prediction-wildfireDB/LR_prediction.py`
-- `notebooks/Random Forest Algorithm/Training RF Model.ipynb` (Random Forest)
-- `notebooks/Random Forest Algorithm/Random Forest Testing.ipynb`
-- `notebooks/KNN (2).ipynb` (K-NN)
+- `notebooks/EDA_preprocessing_and_logistic_regression.ipynb` (Logistic Regression - includes training and evaluation)
+- `scripts/Preprocessing-training-prediction-wildfireDB/LR_training.py` (Logistic Regression training script)
+- `scripts/Preprocessing-training-prediction-wildfireDB/LR_prediction.py` (Logistic Regression prediction script)
+- `notebooks/Random Forest Algorithm/Training RF Model.ipynb` (Random Forest training)
+- `notebooks/Random Forest Algorithm/Random Forest Testing.ipynb` (Random Forest testing)
+- `notebooks/KNN.ipynb` (K-NN)
 
 ---
 
@@ -245,10 +236,11 @@ Model interpretability was ensured using **Grad-CAM** visualizations to confirm 
 
 **Location:**
 
-- `notebooks/02_pretrained_models_resnet50_12k.ipynb` (ResNet-50)
-- `notebooks/03_pretrained_models_EfficientNetB3_12k.ipynb` (EfficientNet-B3)
-- `notebooks/05_pretrained_models_vgg16_12k.ipynb` (VGG16)
-- `notebooks/04_model_with_cam_resnet50_12k.ipynb` (Grad-CAM visualization)
+- `notebooks/CNN/01_load_and_display_data.ipynb` (Initial data loading and visualization)
+- `notebooks/CNN/02_pretrained_models_resnet50_12k.ipynb` (ResNet-50)
+- `notebooks/CNN/03_pretrained_models_EfficientNetB3_12k.ipynb` (EfficientNet-B3)
+- `notebooks/CNN/05_pretrained_models_vgg16_12k.ipynb` (VGG16)
+- `notebooks/CNN/04_model_with_cam_resnet50_12k.ipynb` (Grad-CAM visualization)
 - `cam_visualizations/` (Grad-CAM output images)
 
 ---
