@@ -1,85 +1,257 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/qh9RCm-3)
 [![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=20628896&assignment_repo_type=AssignmentRepo)
+
 # Data Mining and Machine Learning Group Coursework
-
-> [!TIP]
-> You should update and customize this README as the project progresses.
-
-> [!IMPORTANT]
-> You should complete this README as soon as possible and then delete all messages like this one. This is your first task as a group. Your project should not contain any of these ["alerts"](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) by Week 4.
-
 
 ## Group Members
 
-> [!IMPORTANT]
-> Follow this format: `[Full Name] - @[GitHubUsername] - [HW Matriculation Number]`
-
-1.
-2.
-3.
-4.
-5.
+1. Ahmed Al-Ansi - @Nashawiyat - H00418777
+2. Amir Hafiy - @Amirhafiy27 - H00391253
+3. Chong Shing Boa - @hohoho123 - H00456192
+4. Zhen Hao - @zhenhao23 - H00410783
+5. Zheng Rong - @Zen - H00452635
 
 ## Initial Project Proposal
 
+The project is titled WildFive Team Report: Using Dataset to Predict the Possibility of WildFire.
 
-### [MSc Students Only] Research objectives
-
-> [!CAUTION]
-> Delete this "Research objectives" subsection if you are *not* an MSc student. You don't need it.
-
-> [!IMPORTANT]
-> What are the questions you are trying to answer? What are the goals of your project? What are your hypotheses?
-
--
+The primary objective is to conduct a comparative analysis of two distinct machine learning methodologies for wildfire prediction: a statistical approach using classical ML algorithms on tabular environmental data (WildfireDB) and a visual approach using Convolutional Neural Networks (CNNs) on satellite imagery (Canadian Wildfire Satellite Images Dataset). The project aims to determine whether environmental metrics or visual spatial data provide a more reliable basis for forecasting wildfire behavior (spread/presence).
 
 ### Source of Datasets
-> [!IMPORTANT]
-> Create a bullet list of the dataset(s) you used, their source with a link, and their licence. Also, include 2 specific examples from your dataset(s); present these nicely.
 
-1.
+1. WildfireDB (Tabular Environmental Data)
+
+- Source: A large-scale tabular dataset created by researchers from the University of California, Vanderbilt University, and Stanford University.
+
+- Link: https://zenodo.org/records/5636429
+
+- Licence: Creative Commons Attribution 4.0 International
+
+- Example 1: Contains approximately 11.3 million wildfire event records from 2012 to 2015, described by 149 features.
+
+- Example 2: Features include environmental variables like WSPF_ave (Wind Speed) and PRES_ave (Pressure), alongside the binary target variable fire_spread.
+
+2. Canadian Wildfire Satellite Images Dataset (Image Data)
+
+- Source: Published by Abdelghani Aaba on Kaggle, compiled from open-source Canadian government archives.
+
+- Link: https://www.kaggle.com/datasets/abdelghaniaaba/wildfire-prediction-dataset
+
+- Licence: didnt specify
+
+- Example 1: Contains 42,850 labeled RGB satellite images (originally 350x350 pixels).
+
+- Example 2: Images are categorized into two classes: 'Wildfire' (53%) and 'No Wildfire' (47%), providing a balanced foundation for deep learning.
 
 ### Milestones
 
-> [!IMPORTANT]
-> Create a bullet list of the key milestones for your project. Discuss these with your group. You may need to update these as the project progresses.
+1. Week 4 (D1): Project Pitch Completion: Finalize datasets, confirm project objectives, and present the initial proposal.
 
-1.
+2. Week 6: Data Preprocessing and EDA Complete: Finalize cleaning pipeline, feature engineering for WildfireDB, and image standardization for the Canadian Wildfire Dataset. Clustering implemented.
 
+3. Week 8: Baseline Models (R3) Training and Evaluation Complete: Implement, train, and benchmark Logistic Regression, Random Forest, and K-NN on the WildfireDB dataset.
+
+4. Week 10: Neural Network Models (R4) Training and Evaluation Complete: Implement Transfer Learning with VGG16, ResNet-50, and EfficientNet-B3 on the Canadian Wildfire Dataset. Perform Grad-CAM visualization.
+
+5. Week 11 (D2): Final Report and Code Submission: Compile final results, complete the 6-page report, and package the complete, runnable code repository.
+
+6. Week 12 (D3/D4): Project Presentation and Peer Assessment: Deliver the presentation and submit the peer assessment form.
 
 ## Installing the project
 
-> [!IMPORTANT]
-> Provide instructions on how to install the project. This should include any dependencies that need to be installed.
+### Prerequisites
+
+- Python 3.8 or higher
+- pip (Python package installer)
+- Git
+
+### Installation Steps
+
+1. **Clone the repository:**
 
 ```bash
+git clone https://github.com/F20DL-2025-26/f20dl-cw-ay25-26-wildfive.git
+cd f20dl-cw-ay25-26-wildfive
 ```
+
+2. **Create a virtual environment (recommended):**
+
+```bash
+python -m venv venv
+
+# On Windows:
+venv\Scripts\activate
+
+# On macOS/Linux:
+source venv/bin/activate
+```
+
+3. **Install required dependencies:**
+
+```bash
+# Core dependencies for tabular data models
+pip install pandas numpy scikit-learn imbalanced-learn joblib
+
+# For geospatial data processing (WildfireDB)
+pip install shapely
+
+# For image processing and deep learning models
+pip install tensorflow keras pillow matplotlib seaborn tqdm
+
+# Alternatively, install all dependencies at once:
+pip install pandas numpy scikit-learn imbalanced-learn joblib shapely tensorflow keras pillow matplotlib seaborn tqdm
+```
+
+4. **Download the datasets:**
+
+- **WildfireDB**: Download from [Zenodo](https://zenodo.org/records/5636429) and place in `data/wildfireDB/`
+- **Canadian Wildfire Satellite Images**: Download from [Kaggle](https://www.kaggle.com/datasets/abdelghaniaaba/wildfire-prediction-dataset) and place in `data/satellite_images/`
 
 ## Data Preparation Pipeline
 
-> [!IMPORTANT]
-> Describe the data preparation pipeline. This should include how you will load the data, clean it, and preprocess it.
+The pipeline consists of two separate flows for the tabular and image datasets.
 
-> [!TIP]
-> Try to keep this as simple as possible, ideally with a single magic command that will run the entire pipeline consistently for everyone.
+### Running the Complete Pipeline
 
+**For Tabular Data (WildfireDB):**
 
-> [!WARNING]
-> Do not blindly trust that the pipeline works. Verify that each invocation is identical by checking the output. For further checks, you can use methods such as calculating the MD5 checksum for files.
+```bash
+# Preprocess the WildfireDB dataset
+python scripts/Preprocessing-training-prediction-wildfireDB/preprocess.py
+```
 
+**For Image Data (Canadian Wildfire Satellite Images):**
+
+```bash
+# Resize satellite images to 300x300
+python scripts/preprocessing/satellite\ images/resize.py
+```
+
+**For Exploratory Data Analysis:**
+
+Open and run the preprocessing notebook:
+
+```bash
+jupyter notebook notebooks/01_data_analysis_and_preprocessing.ipynb
+```
+
+### **Tabular Data Pipeline (WildfireDB)**
+
+**Execution:** Run `python scripts/Preprocessing-training-prediction-wildfireDB/preprocess.py`
+
+- **Loading and Initial Cleaning:**  
+  Load the **11.3 million record** dataset. Irrelevant features (such as `TEMP_ave` which was entirely missing) are removed.
+
+- **Handling Missing Values:**  
+  For partially missing numerical predictors (`WSPF_ave`, `PRES_ave`), **median imputation** is applied.
+
+- **Handling Class Imbalance:**  
+  The dataset is highly imbalanced (90.57% _no spread_ vs 9.43% _spread_).  
+  A strategic sampling method is used to create a balanced subset.
+
+- **Feature Engineering & Scaling:**  
+  Numerical features are standardized using **StandardScaler**, ensuring fair distance calculations (critical for KNN).  
+  **SMOTE** is applied during Random Forest training to further address imbalance.
+
+**Output:** Generates preprocessed training, validation, and testing sets ready for model training.
+
+---
+
+### **Image Data Pipeline (Canadian Wildfire Satellite Images)**
+
+**Execution:** Run `python scripts/preprocessing/satellite\ images/resize.py`
+
+- **Loading and Verification:**  
+  Load **42,850 labeled RGB satellite images**. Corrupted or unreadable images are removed.
+
+- **Resizing and Standardization:**  
+  All images are resized to **300 × 300** to match CNN model requirements.
+
+- **Dataset Splitting:**  
+  Split into:
+
+  - 70% Training
+  - 15% Validation
+  - 15% Test
+
+- **CNN Preprocessing:**  
+  Images are processed according to the requirements of the Transfer Learning models:
+  - VGG16
+  - ResNet-50
+  - EfficientNet-B3
+
+**Output:** Generates a `resized_dataset/` folder with preprocessed images organized by train/valid/test splits.
+
+---
 
 ## Coursework Requirements
 
-> [!IMPORTANT]
-> Include a short description (100 words max.) of each Coursework Requirement (R2-R5) and their location within your repository.
-
 ### R1. Project Topic, and Direction
+
+The project focuses on predicting wildfire occurrence by comparing classical machine learning models (Logistic Regression, Random Forest, K-NN) on tabular data (WildfireDB) against deep learning models (VGG16, ResNet-50, EfficientNet-B3) trained on satellite images.  
+The goal is to determine which approach yields superior predictive performance.
+
+**Location:**
+
+- `README.md` (Initial proposal)
+- `documentation/` (Weekly updates)
+
+---
 
 ### R2. Data Analysis and Exploration
 
-### R3.	Baseline Training and Evaluation Experiments
+This includes cleaning the WildfireDB dataset, addressing severe imbalance via strategic sampling and SMOTE, and performing EDA to identify issues such as 100% missingness in certain columns.  
+Clustering was also applied to reveal meaningful structure in the dataset.
+
+**Location:**
+
+- `notebooks/01_data_analysis_and_preprocessing.ipynb`
+- `scripts/Preprocessing-training-prediction-wildfireDB/preprocess.py`
+- `scripts/preprocessing/satellite images/resize.py`
+
+---
+
+### R3. Baseline Training and Evaluation Experiments
+
+Three classical ML models were applied on the WildfireDB dataset:
+
+- Logistic Regression
+- Random Forest
+- K-NN
+
+Models were evaluated using ROC-AUC, PR-AUC, Precision, Recall, and F1.  
+Random Forest performed best, achieving an **ROC-AUC of 0.899**.
+
+**Location:**
+
+- `scripts/Preprocessing-training-prediction-wildfireDB/LR_training.py` (Logistic Regression)
+- `scripts/Preprocessing-training-prediction-wildfireDB/LR_prediction.py`
+- `notebooks/Random Forest Algorithm/Training RF Model.ipynb` (Random Forest)
+- `notebooks/Random Forest Algorithm/Random Forest Testing.ipynb`
+- `notebooks/KNN (2).ipynb` (K-NN)
+
+---
 
 ### R4. Neural Networks
+
+Three transfer-learning CNN models were trained:
+
+- VGG16
+- ResNet-50
+- EfficientNet-B3
+
+A standard classification head was added to each.  
+Model interpretability was ensured using **Grad-CAM** visualizations to confirm focus on relevant wildfire visual cues.
+
+**Location:**
+
+- `notebooks/02_pretrained_models_resnet50_12k.ipynb` (ResNet-50)
+- `notebooks/03_pretrained_models_EfficientNetB3_12k.ipynb` (EfficientNet-B3)
+- `notebooks/05_pretrained_models_vgg16_12k.ipynb` (VGG16)
+- `notebooks/04_model_with_cam_resnet50_12k.ipynb` (Grad-CAM visualization)
+- `cam_visualizations/` (Grad-CAM output images)
+
+---
 
 ## Documentation
 
