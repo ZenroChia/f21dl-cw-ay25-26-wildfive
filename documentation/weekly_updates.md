@@ -136,7 +136,6 @@ The timeline is divided into five main phases, spanning Week 2 through Week 11.
 **Amir Hafiy (H00391253)**
 
 - Implemented feature standardization using StandardScaler
-- Generated `features_array_testing_set_new_sample.csv` for KNN evaluation
 
 **Chong Shing Boa (H00456192)**
 
@@ -151,7 +150,6 @@ The timeline is divided into five main phases, spanning Week 2 through Week 11.
 **Chia Zheng Rong (H00452635)**
 
 - Implemented feature engineering pipeline with StandardScaler normalization
-- Set up SMOTE integration for Random Forest training
 
 ---
 
@@ -237,7 +235,7 @@ The timeline is divided into five main phases, spanning Week 2 through Week 11.
 
 **Chia Zheng Rong (H00452635)**
 
-- Evaluated Logistic Regression baseline and compared with complex models
+- Evaluated Logistic Regression baseline and compared with other models
 - Set up Google Drive for model sharing
 
 ---
@@ -295,7 +293,6 @@ The timeline is divided into five main phases, spanning Week 2 through Week 11.
 
 **Chia Zheng Rong (H00452635)**
 
-- Wrote data preprocessing methodology and feature engineering sections
 - Finalized GitHub repository documentation
 
 **Team Activity:**
