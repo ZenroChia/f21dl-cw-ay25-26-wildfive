@@ -140,7 +140,6 @@ The timeline is divided into five main phases, spanning Week 2 through Week 11.
 **Chong Shing Boa (H00456192)**
 
 - Implemented strategic sampling to address class imbalance from 11.3M records
-- Generated `features_array_2016-2017_testing_sample.csv` for Random Forest and Logistic Regression
 
 **Wee Zhen Hao (H00410783)**
 
@@ -150,6 +149,7 @@ The timeline is divided into five main phases, spanning Week 2 through Week 11.
 **Chia Zheng Rong (H00452635)**
 
 - Implemented feature engineering pipeline with StandardScaler normalization
+- Discovered issues with EVC vegetation features with the 2012-2015 training/validation set and 2016-2017 test set on Logistic Regression model
 
 ---
 
@@ -177,6 +177,7 @@ The timeline is divided into five main phases, spanning Week 2 through Week 11.
 
 **Chia Zheng Rong (H00452635)**
 
+- Solved the temporal distribution mismatch issue of problematic EVC features across training/testing datasets by extracting and using training/validation/testing datsets from the same 2016-2017 dataset
 - Developed `LR-training.py` script with regularization parameters
 - Integrated Logistic Regression training workflow into EDA notebook
 
@@ -293,6 +294,7 @@ The timeline is divided into five main phases, spanning Week 2 through Week 11.
 
 **Chia Zheng Rong (H00452635)**
 
+- Wrote Logistic Regression experimental plan and results
 - Finalized GitHub repository documentation
 
 **Team Activity:**

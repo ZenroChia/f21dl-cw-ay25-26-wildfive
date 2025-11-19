@@ -9,10 +9,6 @@ from sklearn.metrics import (
     average_precision_score
 )
 
-# ============================================================================
-# CONFIGURATION - Update these paths for your environment
-# ============================================================================
-
 # Input paths
 TESTING_PATH = r"d:\Downloads\wildfireDB\features_array_2016-2017_testing.csv"
 MODEL_PATH = r"d:\Downloads\WildfireDB\KNN\knn_fire_model.joblib"
@@ -25,10 +21,6 @@ RESULTS_PATH = r"d:\Downloads\WildfireDB\KNN\prediction\knn_testing_predictions_
 TARGET_COLUMN = "fire_spread"
 DECISION_THRESHOLD = 0.35  # Recommended threshold from training (adjust if needed)
 CHUNKSIZE = 100000  # Process 100k rows at a time to handle large datasets
-
-# ============================================================================
-# PREDICTION PIPELINE
-# ============================================================================
 
 start_time = time.time()
 

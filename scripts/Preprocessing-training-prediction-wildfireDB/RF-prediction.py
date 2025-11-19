@@ -6,10 +6,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.metrics import roc_auc_score, auc, roc_curve, precision_recall_curve, confusion_matrix
 
-# ============================================================================
-# CONFIGURATION - Update these paths for your environment
-# ============================================================================
-
 # Input paths
 TESTING_PATH = r"d:\Downloads\wildfireDB\features_array_2016-2017_testing.csv"
 MODEL_PATH = r"d:\Downloads\WildfireDB\Random Forest\rf_model.joblib"
@@ -29,10 +25,6 @@ TARGET_COLUMN = "fire_spread"
 PROBABILITY_THRESHOLD = 0.5  # Threshold for converting probabilities to predictions
 CHUNK_SIZE = 70_000  # Process 70k rows at a time
 SEP = "\t"  # Tab-separated CSV files
-
-# ============================================================================
-# PREDICTION PIPELINE
-# ============================================================================
 
 start_time = time.time()
 

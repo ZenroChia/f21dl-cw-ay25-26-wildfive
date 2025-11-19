@@ -9,10 +9,6 @@ from sklearn.feature_selection import SelectKBest, mutual_info_classif
 import joblib
 from imblearn.over_sampling import SMOTE
 
-# ============================================================================
-# CONFIGURATION - Update these paths for your environment
-# ============================================================================
-
 # Input paths
 TRAINING_PATH = r"d:\Downloads\wildfireDB\features_array_2016-2017_training.csv"
 VALIDATION_PATH = r"d:\Downloads\wildfireDB\features_array_2016-2017_validation.csv"
@@ -35,10 +31,6 @@ N_ITER = 15  # Number of parameter combinations to try
 CV_FOLDS = 3
 SCORING_METRIC = "recall"
 N_JOBS = -1  # Use all available CPU cores
-
-# ============================================================================
-# TRAINING PIPELINE
-# ============================================================================
 
 start_time = time.time()
 

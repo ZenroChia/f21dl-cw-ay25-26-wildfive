@@ -13,10 +13,6 @@ from sklearn.metrics import (
 )
 from imblearn.over_sampling import SMOTE
 
-# ============================================================================
-# CONFIGURATION - Update these paths for your environment
-# ============================================================================
-
 # Input paths
 TRAINING_PATH = r"d:\Downloads\wildfireDB\features_array_2016-2017_training.csv"
 VALIDATION_PATH = r"d:\Downloads\wildfireDB\features_array_2016-2017_validation.csv"
@@ -38,10 +34,6 @@ N_JOBS = 1
 THRESHOLD_MIN = 0.10
 THRESHOLD_MAX = 0.90
 THRESHOLD_STEP = 0.05
-
-# ============================================================================
-# TRAINING PIPELINE
-# ============================================================================
 
 start_time = time.time()
 

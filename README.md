@@ -133,18 +133,18 @@ jupyter notebook notebooks/EDA_preprocessing_and_logistic_regression.ipynb
 
 **Execution:** Run `python scripts/Preprocessing-training-prediction-wildfireDB/preprocess.py`
 
-- **Loading and Initial Cleaning:**  
+- **Loading and Initial Cleaning:**
   Load the **11.3 million record** dataset. Irrelevant features (such as `TEMP_ave` which was entirely missing) are removed.
 
-- **Handling Missing Values:**  
+- **Handling Missing Values:**
   For partially missing numerical predictors (`WSPF_ave`, `PRES_ave`), **median imputation** is applied.
 
-- **Handling Class Imbalance:**  
-  The dataset is highly imbalanced (90.57% _no spread_ vs 9.43% _spread_).  
+- **Handling Class Imbalance:**
+  The dataset is highly imbalanced (90.57% _no spread_ vs 9.43% _spread_).
   A strategic sampling method is used to create a balanced subset.
 
-- **Feature Engineering & Scaling:**  
-  Numerical features are standardized using **StandardScaler**, ensuring fair distance calculations (critical for KNN).  
+- **Feature Engineering & Scaling:**
+  Numerical features are standardized using **StandardScaler**, ensuring fair distance calculations (critical for KNN).
   **SMOTE** is applied during Random Forest training to further address imbalance.
 
 **Output:** Generates preprocessed training, validation, and testing sets ready for model training.
@@ -155,20 +155,20 @@ jupyter notebook notebooks/EDA_preprocessing_and_logistic_regression.ipynb
 
 **Execution:** Run `python scripts/preprocessing/satellite\ images/resize.py`
 
-- **Loading and Verification:**  
+- **Loading and Verification:**
   Load **42,850 labeled RGB satellite images**. Corrupted or unreadable images are removed.
 
-- **Resizing and Standardization:**  
+- **Resizing and Standardization:**
   All images are resized to **300 × 300** to match CNN model requirements.
 
-- **Dataset Splitting:**  
+- **Dataset Splitting:**
   Split into:
 
   - 70% Training
   - 15% Validation
   - 15% Test
 
-- **CNN Preprocessing:**  
+- **CNN Preprocessing:**
   Images are processed according to the requirements of the Transfer Learning models:
   - VGG16
   - ResNet-50
@@ -240,7 +240,7 @@ f20dl-cw-ay25-26-wildfive/
 
 ### R1. Project Topic, and Direction
 
-The project focuses on predicting wildfire occurrence by comparing classical machine learning models (Logistic Regression, Random Forest, K-NN) on tabular data (WildfireDB) against deep learning models (VGG16, ResNet-50, EfficientNet-B3) trained on satellite images.  
+The project focuses on predicting wildfire occurrence by comparing classical machine learning models (Logistic Regression, Random Forest, K-NN) on tabular data (WildfireDB) against deep learning models (VGG16, ResNet-50, EfficientNet-B3) trained on satellite images.
 The goal is to determine which approach yields superior predictive performance.
 
 **Location:**
@@ -270,23 +270,23 @@ Three classical ML models were applied on the WildfireDB dataset:
 - Random Forest
 - K-NN
 
-Models were evaluated using ROC-AUC, PR-AUC, Precision, Recall, and F1.  
+Models were evaluated using ROC-AUC, PR-AUC, Precision, Recall, and F1.
 Random Forest performed best, achieving an **ROC-AUC of 0.899**.
 
 **Location:**
 
-- `notebooks/Baseline models (wildfireDB)/EDA_preprocessing_and_logistic_regression.ipynb` (Logistic Regression - includes training and evaluation)
+- `notebooks/Baseline models (wildfireDB)/EDA_preprocessing_and_logistic_regression.ipynb` (WildfireDB dataset analysis, preprocessing, feature engineering, problem discovery, and Logistic Regression baseline model training and prediction evaluation notebook)
 - `scripts/Preprocessing-training-prediction-wildfireDB/LR-training.py` (Logistic Regression training script)
 - `scripts/Preprocessing-training-prediction-wildfireDB/LR-prediction.py` (Logistic Regression prediction script)
-- `notebooks/Baseline models (wildfireDB)/Training RF Model.ipynb` (Random Forest training)
-- `notebooks/Baseline models (wildfireDB)/Random Forest Testing.ipynb` (Random Forest testing)
+- `notebooks/Baseline models (wildfireDB)/Training RF Model.ipynb` (Random Forest training notebook)
+- `notebooks/Baseline models (wildfireDB)/Random Forest Testing.ipynb` (Random Forest prediction evaluation notebook)
 - `scripts/Preprocessing-training-prediction-wildfireDB/RF-training.py` (Random Forest training script)
 - `scripts/Preprocessing-training-prediction-wildfireDB/RF-prediction.py` (Random Forest prediction script)
-- `notebooks/Baseline models (wildfireDB)/KNN.ipynb` (K-NN notebook)
+- `notebooks/Baseline models (wildfireDB)/KNN.ipynb` (K-NN training and prediction evaluation notebook)
 - `scripts/Preprocessing-training-prediction-wildfireDB/KNN-training.py` (K-NN training script)
 - `scripts/Preprocessing-training-prediction-wildfireDB/KNN-prediction.py` (K-NN prediction script)
 
-**Trained Models:** All trained baseline models are available at [Google Drive](https://drive.google.com/drive/folders/1RpPJDaLobMRKTntBId-9wsnhaDgGkP6t?usp=sharing) (see `trained models/trained_models.md`)
+**Trained Models:** All trained Baseline and CNN models are available at [Google Drive](https://drive.google.com/drive/folders/1RpPJDaLobMRKTntBId-9wsnhaDgGkP6t?usp=sharing) (see `trained models/trained_models.md`)
 
 ---
 
@@ -298,7 +298,7 @@ Three transfer-learning CNN models were trained:
 - ResNet-50
 - EfficientNet-B3
 
-A standard classification head was added to each.  
+A standard classification head was added to each.
 Model interpretability was ensured using **Grad-CAM** visualizations to confirm focus on relevant wildfire visual cues.
 
 **Location:**
@@ -310,7 +310,7 @@ Model interpretability was ensured using **Grad-CAM** visualizations to confirm 
 - `notebooks/CNN/04_model_with_cam_resnet50_12k.ipynb` (Grad-CAM visualization for model interpretability)
 - `notebooks/CNN/06_cnn_saved_models_inference.ipynb` (Inference using trained CNN models)
 
-**Trained Models:** All trained CNN models are available at [Google Drive](https://drive.google.com/drive/folders/1RpPJDaLobMRKTntBId-9wsnhaDgGkP6t?usp=sharing) (see `trained models/trained_models.md`)
+**Trained Models:** All trained Baseline and CNN models are available at [Google Drive](https://drive.google.com/drive/folders/1RpPJDaLobMRKTntBId-9wsnhaDgGkP6t?usp=sharing) (see `trained models/trained_models.md`)
 
 ---
 
