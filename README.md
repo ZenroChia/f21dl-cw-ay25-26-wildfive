@@ -110,7 +110,7 @@ The pipeline consists of two separate flows for the tabular and image datasets.
 **For Tabular Data (WildfireDB):**
 
 ```bash
-# Preprocess the WildfireDB dataset
+# Preprocess the WildfireDB dataset from the raw dataset to the 3 processed dataset (training/validation/testing)
 python scripts/Preprocessing-training-prediction-wildfireDB/preprocess.py
 ```
 
@@ -133,21 +133,40 @@ jupyter notebook notebooks/EDA_preprocessing_and_logistic_regression.ipynb
 
 **Execution:** Run `python scripts/Preprocessing-training-prediction-wildfireDB/preprocess.py`
 
-- **Loading and Initial Cleaning:**
-  Load the **11.3 million record** dataset. Irrelevant features (such as `TEMP_ave` which was entirely missing) are removed.
+The preprocessing pipeline applies the following transformations:
 
-- **Handling Missing Values:**
-  For partially missing numerical predictors (`WSPF_ave`, `PRES_ave`), **median imputation** is applied.
+- **Remove Useless Column:**
+  Remove the 149th unnamed column from the original dataset (17.8 million records).
 
-- **Handling Class Imbalance:**
-  The dataset is highly imbalanced (90.57% _no spread_ vs 9.43% _spread_).
-  A strategic sampling method is used to create a balanced subset.
+- **Temporal Filtering:**
+  Extract data from 2016-2017 only, filtering out 2012-2015 records to focus on the most recent patterns.
 
-- **Feature Engineering & Scaling:**
-  Numerical features are standardized using **StandardScaler**, ensuring fair distance calculations (critical for KNN).
-  **SMOTE** is applied during Random Forest training to further address imbalance.
+- **Feature Engineering:**
+  - Remove `TEMP_ave` (100% missing values) and `Neighbour_acq_time` (90% missing, redundant)
+  - Create binary target variable `fire_spread` from `Neighbour_frp` (1 = spread; 0 = no spread), removing `Neighbour_frp` in the process
 
-**Output:** Generates preprocessed training, validation, and testing sets ready for model training.
+- **Remove Incomplete Rows:**
+  Drop all rows with any remaining NaN values to ensure data quality.
+
+- **Process Multi-Value and Spatial Columns:**
+  - `frp` and `acq_time`: Extract maximum and average values from comma-separated entries
+  - `Shape` and `Neighbour_Shape`: Convert WKT polygon strings to area values (`Shape_area`, `Neighbour_Shape_area`)
+
+- **Date Feature Extraction:**
+  Split `acq_date` into `acq_date_year`, `acq_date_month`, `acq_date_day`, and `acq_date_dayofyear` for temporal pattern analysis.
+
+- **Balanced Sampling and Dataset Splitting:**
+  - Training set: 80,000 samples (40,000 spread + 40,000 no-spread)
+  - Validation set: 20,000 samples (10,000 spread + 10,000 no-spread)
+  - Test set: All remaining 2016-2017 data (naturally imbalanced)
+
+- **Shuffling:**
+  Shuffle all three datasets to ensure random distribution.
+
+> [!NOTE]
+> Model-specific preprocessing (e.g., StandardScaler for KNN, SMOTE for Random Forest) is applied within individual training scripts.
+
+**Output:** Generates three preprocessed datasets (`features_array_2016-2017_training.csv`, `features_array_2016-2017_validation.csv`, `features_array_2016-2017_testing.csv`).
 
 ---
 
@@ -252,11 +271,11 @@ The goal is to determine which approach yields superior predictive performance.
 
 ### R2. Data Analysis and Exploration
 
-This includes cleaning the WildfireDB dataset, addressing severe imbalance via strategic sampling and SMOTE, and performing EDA to identify issues such as 100% missingness in certain columns.
+This includes cleaning the WildfireDB dataset, addressing severe imbalance via strategic sampling, and performing EDA to identify issues such as 100% missingness in certain columns.
 
 **Location:**
 
-- `notebooks/EDA_preprocessing_and_logistic_regression.ipynb` (Exploratory Data Analysis, Preprocessing, and Logistic Regression baseline)
+- `notebooks/EDA_preprocessing_and_logistic_regression.ipynb` (WildfireDB Exploratory Data Analysis, Preprocessing, Feature Engineering, Problem Discovery, and Logistic Regression baseline notebook)
 - `scripts/Preprocessing-training-prediction-wildfireDB/preprocess.py` (Tabular data preprocessing)
 - `scripts/preprocessing/satellite images/resize.py` (Image resizing)
 
@@ -275,7 +294,7 @@ Random Forest performed best, achieving an **ROC-AUC of 0.899**.
 
 **Location:**
 
-- `notebooks/Baseline models (wildfireDB)/EDA_preprocessing_and_logistic_regression.ipynb` (WildfireDB dataset analysis, preprocessing, feature engineering, problem discovery, and Logistic Regression baseline model training and prediction evaluation notebook)
+- `notebooks/Baseline models (wildfireDB)/EDA_preprocessing_and_logistic_regression.ipynb` (Notebook also includes Logistic Regression baseline model training and prediction evaluation)
 - `scripts/Preprocessing-training-prediction-wildfireDB/LR-training.py` (Logistic Regression training script)
 - `scripts/Preprocessing-training-prediction-wildfireDB/LR-prediction.py` (Logistic Regression prediction script)
 - `notebooks/Baseline models (wildfireDB)/Training RF Model.ipynb` (Random Forest training notebook)
