@@ -238,7 +238,6 @@ Model interpretability was ensured using **Grad-CAM** visualizations to confirm 
 - `notebooks/CNN/03_pretrained_models_EfficientNetB3_12k.ipynb` (EfficientNet-B3)
 - `notebooks/CNN/05_pretrained_models_vgg16_12k.ipynb` (VGG16)
 - `notebooks/CNN/04_model_with_cam_resnet50_12k.ipynb` (Grad-CAM visualization)
-- `cam_visualizations/` (Grad-CAM output images)
 
 ---
 
